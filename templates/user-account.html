@@ -1,0 +1,983 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Premium Dining Experience | RestroDining Hub</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/user-account.css' %}">
+    <style>
+        .tracking-map {
+            position: relative;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+
+        #trackingMap {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-fallback {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            color: #6c757d;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .tracking-stats .card {
+            border: 1px solid #e9ecef;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <i class="fas fa-utensils text-warning"></i>
+                <span class="brand-name">RestroDining</span>Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'restaurants' %}">Restaurants</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'table-booking' %}">Book Table</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'menu' %}">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'ordering' %}">Order Online</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="{% url 'ordering' %}">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="#!"><i class="fas fa-user"></i> Account</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Account Hero -->
+    <section class="account-hero">
+        <div class="container">
+            <div class="row align-items-center min-vh-60">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold mb-4">My <span class="text-warning">Account</span></h1>
+                    <p class="lead mb-4">Manage your profile, bookings, orders, and dining preferences</p>
+
+                    <div class="hero-restaurant-strip mt-4">
+                        <h5 class="hero-strip-title mb-3">Popular Restaurants</h5>
+                        <div class="hero-restaurant-grid">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80"
+                                alt="Fine dining restaurant interior" class="hero-restaurant-img">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80"
+                                alt="Restaurant table setup" class="hero-restaurant-img">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80"
+                                alt="Modern restaurant space" class="hero-restaurant-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Content -->
+    <section class="account-content py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Left Column - Sidebar -->
+                <div class="col-lg-3">
+                    <div class="account-sidebar">
+                        <!-- User Profile Card -->
+                        <div class="profile-card">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe"
+                                        class="avatar-img">
+                                    <button class="avatar-edit" onclick="editAvatar()">
+                                        <i class="fas fa-camera"></i>
+                                    </button>
+                                </div>
+                                <h4 class="profile-name" id="userName">John Doe</h4>
+                                <p class="profile-email" id="userEmail">john.doe@example.com</p>
+                                <div class="profile-badge">
+                                    <i class="fas fa-crown text-warning"></i>
+                                    Premium Member
+                                </div>
+                            </div>
+
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number" id="totalBookings">12</div>
+                                    <div class="stat-label">Bookings</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" id="totalOrders">47</div>
+                                    <div class="stat-label">Orders</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" id="memberSince">2022</div>
+                                    <div class="stat-label">Member Since</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Menu -->
+                        <div class="sidebar-menu">
+                            <h5 class="menu-title">Account</h5>
+                            <div class="nav-list">
+                                <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('profile')">
+                                    <i class="fas fa-user-edit"></i>
+                                    <span>Edit Profile</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('bookings')">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>My Bookings</span>
+                                    <span class="badge bg-warning" id="bookingBadge">3</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('orders')">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span>My Orders</span>
+                                    <span class="badge bg-warning" id="orderBadge">5</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('reviews')">
+                                    <i class="fas fa-star"></i>
+                                    <span>My Reviews</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('favorites')">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Favorites</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('addresses')">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Saved Addresses</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('payment')">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Payment Methods</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('notifications')">
+                                    <i class="fas fa-bell"></i>
+                                    <span>Notifications</span>
+                                    <span class="badge bg-warning" id="notificationBadge">2</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('security')">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Security</span>
+                                </a>
+                                <a href="#" class="nav-item" onclick="showSection('preferences')">
+                                    <i class="fas fa-sliders-h"></i>
+                                    <span>Preferences</span>
+                                </a>
+                            </div>
+
+                            <div class="sidebar-footer">
+                                <a href="#" class="nav-item text-danger" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Logout</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Content -->
+                <div class="col-lg-9">
+                    <!-- Dashboard Section -->
+                    <div class="account-section active" id="dashboardSection">
+                        <div class="section-header">
+                            <h2 class="section-title">Dashboard</h2>
+                            <p class="section-subtitle">Welcome back, <span class="text-warning"
+                                    id="greetingName">John</span>! Here's your dining summary</p>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number">3</div>
+                                    <div class="stat-label">Upcoming Bookings</div>
+                                </div>
+                                <a href="#" class="stat-link" onclick="showSection('bookings')">
+                                    View All <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number">5</div>
+                                    <div class="stat-label">Recent Orders</div>
+                                </div>
+                                <a href="#" class="stat-link" onclick="showSection('orders')">
+                                    View All <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number">8</div>
+                                    <div class="stat-label">Reviews Given</div>
+                                </div>
+                                <a href="#" class="stat-link" onclick="showSection('reviews')">
+                                    View All <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <div class="stat-card info">
+                                <div class="stat-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number">7</div>
+                                    <div class="stat-label">Favorite Restaurants</div>
+                                </div>
+                                <a href="#" class="stat-link" onclick="showSection('favorites')">
+                                    View All <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Bookings -->
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h5>Upcoming Bookings</h5>
+                                <a href="#" class="btn btn-sm btn-outline-warning" onclick="showSection('bookings')">
+                                    View All
+                                </a>
+                            </div>
+                            <div class="bookings-list" id="upcomingBookings">
+                                <!-- Bookings will be loaded by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Recent Orders -->
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h5>Recent Orders</h5>
+                                <a href="#" class="btn btn-sm btn-outline-warning" onclick="showSection('orders')">
+                                    View All
+                                </a>
+                            </div>
+                            <div class="orders-list" id="recentOrders">
+                                <!-- Orders will be loaded by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h5 class="mb-3">Quick Actions</h5>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <a href="{% url 'table-booking' %}" class="action-card">
+                                        <div class="action-icon">
+                                            <i class="fas fa-calendar-plus"></i>
+                                        </div>
+                                        <div class="action-text">
+                                            <h6>Book a Table</h6>
+                                            <p>Reserve at your favorite restaurant</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-md-4">
+                                    <a href="{% url 'ordering' %}" class="action-card">
+                                        <div class="action-icon">
+                                            <i class="fas fa-utensils"></i>
+                                        </div>
+                                        <div class="action-text">
+                                            <h6>Order Food</h6>
+                                            <p>Get delicious food delivered</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-md-4">
+                                    <a href="{% url 'restaurants' %}" class="action-card">
+                                        <div class="action-icon">
+                                            <i class="fas fa-search"></i>
+                                        </div>
+                                        <div class="action-text">
+                                            <h6>Find Restaurants</h6>
+                                            <p>Discover new dining spots</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div class="account-section" id="profileSection">
+                        <div class="section-header">
+                            <h2 class="section-title">Edit Profile</h2>
+                            <p class="section-subtitle">Update your personal information</p>
+                        </div>
+
+                        <div class="profile-form">
+                            <form id="profileForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">First Name *</label>
+                                            <input type="text" class="form-control" id="firstName" value="John"
+                                                required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Last Name *</label>
+                                            <input type="text" class="form-control" id="lastName" value="Doe" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="email"
+                                                value="john.doe@example.com" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Phone Number *</label>
+                                            <input type="tel" class="form-control" id="phone" value="+1 (555) 123-4567"
+                                                required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Date of Birth</label>
+                                            <input type="date" class="form-control" id="dob" value="1990-05-15">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Gender</label>
+                                            <select class="form-select" id="gender">
+                                                <option value="">Select</option>
+                                                <option value="male" selected>Male</option>
+                                                <option value="female">Female</option>
+                                                <option value="other">Other</option>
+                                                <option value="prefer-not-to-say">Prefer not to say</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label class="form-label">About Me</label>
+                                            <textarea class="form-control" id="about" rows="3"
+                                                placeholder="Tell us about yourself...">Food enthusiast and avid traveler</textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dietary Preferences -->
+                                    <div class="col-12">
+                                        <h6 class="mt-4 mb-3">Dietary Preferences</h6>
+                                        <div class="dietary-preferences">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox" id="vegPreference"
+                                                    checked>
+                                                <label class="form-check-label" for="vegPreference">Vegetarian</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox" id="veganPreference">
+                                                <label class="form-check-label" for="veganPreference">Vegan</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox" id="glutenFree">
+                                                <label class="form-check-label" for="glutenFree">Gluten Free</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox" id="dairyFree">
+                                                <label class="form-check-label" for="dairyFree">Dairy Free</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox" id="nutAllergy">
+                                                <label class="form-check-label" for="nutAllergy">Nut Allergy</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox" id="spicyFood">
+                                                <label class="form-check-label" for="spicyFood">Love Spicy Food</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Cuisine Preferences -->
+                                    <div class="col-12">
+                                        <h6 class="mt-4 mb-3">Favorite Cuisines</h6>
+                                        <div class="cuisine-tags" id="cuisineTags">
+                                            <!-- Tags will be loaded by JS -->
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-4">
+                                        <button type="submit" class="btn btn-warning">
+                                            <i class="fas fa-save"></i> Save Changes
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" onclick="cancelEdit()">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Section -->
+                    <div class="account-section" id="bookingsSection">
+                        <div class="section-header">
+                            <h2 class="section-title">My Bookings</h2>
+                            <p class="section-subtitle">Manage your restaurant reservations</p>
+                            <div class="section-actions">
+                                <button class="btn btn-warning" onclick="newBooking()">
+                                    <i class="fas fa-plus"></i> New Booking
+                                </button>
+                                <div class="filter-dropdown">
+                                    <select class="form-select" id="bookingFilter" onchange="filterBookings()">
+                                        <option value="all">All Bookings</option>
+                                        <option value="upcoming">Upcoming</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bookings-table">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Restaurant</th>
+                                            <th>Date & Time</th>
+                                            <th>Guests</th>
+                                            <th>Table</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bookingsTable">
+                                        <!-- Bookings will be loaded by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- No Bookings Message -->
+                        <div class="empty-state" id="noBookingsMessage">
+                            <i class="fas fa-calendar-times fa-3x"></i>
+                            <h5>No Bookings Yet</h5>
+                            <p>You haven't made any reservations yet.</p>
+                            <button class="btn btn-warning" onclick="newBooking()">
+                                <i class="fas fa-calendar-plus"></i> Book Your First Table
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div class="account-section" id="ordersSection">
+                        <div class="section-header">
+                            <h2 class="section-title">My Orders</h2>
+                            <p class="section-subtitle">Track your food orders and deliveries</p>
+                            <div class="section-actions">
+                                <button class="btn btn-warning" onclick="newOrder()">
+                                    <i class="fas fa-plus"></i> New Order
+                                </button>
+                                <div class="filter-dropdown">
+                                    <select class="form-select" id="orderFilter" onchange="filterOrders()">
+                                        <option value="all">All Orders</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="preparing">Preparing</option>
+                                        <option value="delivered">Delivered</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="orders-list-view">
+                            <div class="orders-container" id="ordersContainer">
+                                <!-- Orders will be loaded by JS -->
+                            </div>
+                        </div>
+
+                        <!-- No Orders Message -->
+                        <div class="empty-state" id="noOrdersMessage">
+                            <i class="fas fa-shopping-bag fa-3x"></i>
+                            <h5>No Orders Yet</h5>
+                            <p>You haven't placed any orders yet.</p>
+                            <button class="btn btn-warning" onclick="newOrder()">
+                                <i class="fas fa-utensils"></i> Place Your First Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Section -->
+                    <div class="account-section" id="reviewsSection">
+                        <div class="section-header">
+                            <h2 class="section-title">My Reviews</h2>
+                            <p class="section-subtitle">Reviews and ratings you've given</p>
+                        </div>
+
+                        <div class="reviews-container" id="reviewsContainer">
+                            <!-- Reviews will be loaded by JS -->
+                        </div>
+
+                        <!-- No Reviews Message -->
+                        <div class="empty-state" id="noReviewsMessage">
+                            <i class="fas fa-star fa-3x"></i>
+                            <h5>No Reviews Yet</h5>
+                            <p>You haven't reviewed any restaurants yet.</p>
+                            <button class="btn btn-warning" onclick="browseRestaurants()">
+                                <i class="fas fa-utensils"></i> Browse Restaurants
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Section -->
+                    <div class="account-section" id="favoritesSection">
+                        <div class="section-header">
+                            <h2 class="section-title">My Favorites</h2>
+                            <p class="section-subtitle">Your favorite restaurants and dishes</p>
+                        </div>
+
+                        <div class="favorites-grid" id="favoritesGrid">
+                            <!-- Favorites will be loaded by JS -->
+                        </div>
+
+                        <!-- No Favorites Message -->
+                        <div class="empty-state" id="noFavoritesMessage">
+                            <i class="fas fa-heart fa-3x"></i>
+                            <h5>No Favorites Yet</h5>
+                            <p>You haven't added any restaurants to favorites yet.</p>
+                            <button class="btn btn-warning" onclick="browseRestaurants()">
+                                <i class="fas fa-search"></i> Find Restaurants
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Section -->
+                    <div class="account-section" id="addressesSection">
+                        <div class="section-header">
+                            <h2 class="section-title">Saved Addresses</h2>
+                            <p class="section-subtitle">Manage your delivery addresses</p>
+                            <button class="btn btn-warning" onclick="addNewAddress()">
+                                <i class="fas fa-plus"></i> Add New Address
+                            </button>
+                        </div>
+
+                        <div class="addresses-grid" id="addressesGrid">
+                            <!-- Addresses will be loaded by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods Section -->
+                    <div class="account-section" id="paymentSection">
+                        <div class="section-header">
+                            <h2 class="section-title">Payment Methods</h2>
+                            <p class="section-subtitle">Manage your saved payment options</p>
+                            <button class="btn btn-warning" onclick="addPaymentMethod()">
+                                <i class="fas fa-plus"></i> Add Payment Method
+                            </button>
+                        </div>
+
+                        <div class="payment-methods" id="paymentMethods">
+                            <!-- Payment methods will be loaded by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Notifications Section -->
+                    <div class="account-section" id="notificationsSection">
+                        <div class="section-header">
+                            <h2 class="section-title">Notifications</h2>
+                            <p class="section-subtitle">Manage your notification preferences</p>
+                        </div>
+
+                        <div class="notifications-content">
+                            <div class="notifications-list" id="notificationsList">
+                                <!-- Notifications will be loaded by JS -->
+                            </div>
+
+                            <div class="notification-settings">
+                                <h5 class="mb-3">Notification Settings</h5>
+                                <div class="settings-list">
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h6>Booking Reminders</h6>
+                                            <p>Get reminded about upcoming reservations</p>
+                                        </div>
+                                        <div class="setting-toggle">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="bookingReminders"
+                                                    checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h6>Order Updates</h6>
+                                            <p>Receive updates about your food orders</p>
+                                        </div>
+                                        <div class="setting-toggle">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="orderUpdates"
+                                                    checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h6>Promotional Offers</h6>
+                                            <p>Get notified about special offers and discounts</p>
+                                        </div>
+                                        <div class="setting-toggle">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="promotionalOffers"
+                                                    checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h6>Restaurant News</h6>
+                                            <p>Updates from your favorite restaurants</p>
+                                        </div>
+                                        <div class="setting-toggle">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="restaurantNews">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div class="account-section" id="securitySection">
+                        <div class="section-header">
+                            <h2 class="section-title">Security</h2>
+                            <p class="section-subtitle">Manage your account security</p>
+                        </div>
+
+                        <div class="security-content">
+                            <div class="security-card">
+                                <h5>Change Password</h5>
+                                <form id="passwordForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Current Password *</label>
+                                            <input type="password" class="form-control" id="currentPassword" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">New Password *</label>
+                                            <input type="password" class="form-control" id="newPassword" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Confirm New Password *</label>
+                                            <input type="password" class="form-control" id="confirmPassword" required>
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <button type="submit" class="btn btn-warning">
+                                                <i class="fas fa-key"></i> Update Password
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="security-card">
+                                <h5>Two-Factor Authentication</h5>
+                                <p class="text-muted">Add an extra layer of security to your account</p>
+                                <div class="two-factor-status">
+                                    <span class="badge bg-danger">Disabled</span>
+                                    <button class="btn btn-outline-warning btn-sm" onclick="enableTwoFactor()">
+                                        Enable 2FA
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="security-card">
+                                <h5>Login Activity</h5>
+                                <div class="login-sessions" id="loginSessions">
+                                    <!-- Login sessions will be loaded by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Section -->
+                    <div class="account-section" id="preferencesSection">
+                        <div class="section-header">
+                            <h2 class="section-title">Preferences</h2>
+                            <p class="section-subtitle">Customize your dining experience</p>
+                        </div>
+
+                        <div class="preferences-content">
+                            <div class="preference-card">
+                                <h5>Language & Region</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Preferred Language</label>
+                                        <select class="form-select" id="language">
+                                            <option value="en" selected>English</option>
+                                            <option value="es">Spanish</option>
+                                            <option value="fr">French</option>
+                                            <option value="de">German</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Time Zone</label>
+                                        <select class="form-select" id="timezone">
+                                            <option value="est" selected>Eastern Time (ET)</option>
+                                            <option value="cst">Central Time (CT)</option>
+                                            <option value="pst">Pacific Time (PT)</option>
+                                            <option value="gmt">GMT</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="preference-card">
+                                <h5>Privacy Settings</h5>
+                                <div class="privacy-settings">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="showProfile" checked>
+                                        <label class="form-check-label" for="showProfile">
+                                            Show my profile to other users
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="showReviews" checked>
+                                        <label class="form-check-label" for="showReviews">
+                                            Show my reviews publicly
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="allowTracking">
+                                        <label class="form-check-label" for="allowTracking">
+                                            Allow location tracking for better recommendations
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="preference-card">
+                                <h5>Communication Preferences</h5>
+                                <div class="communication-preferences">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="emailNewsletter" checked>
+                                        <label class="form-check-label" for="emailNewsletter">
+                                            Receive newsletter and updates via email
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="smsAlerts">
+                                        <label class="form-check-label" for="smsAlerts">
+                                            Receive SMS alerts for bookings and orders
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="pushNotifications" checked>
+                                        <label class="form-check-label" for="pushNotifications">
+                                            Enable push notifications on mobile
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <button class="btn btn-warning" onclick="savePreferences()">
+                                    <i class="fas fa-save"></i> Save Preferences
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="trackOrderModal" tabindex="-1" aria-labelledby="trackOrderModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="trackOrderModalLabel">Live Order Tracking</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeTrackingModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <div class="text-muted small">Order</div>
+                            <div class="fw-semibold" id="trackingOrderId">-</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="text-muted small">Restaurant</div>
+                            <div class="fw-semibold" id="trackingRestaurant">-</div>
+                        </div>
+                    </div>
+
+                    <div class="tracking-map mb-3">
+                        <div id="trackingMap"></div>
+                        <div id="mapFallback" class="map-fallback">
+                            <div>
+                                <i class="fas fa-map-marked-alt fa-2x mb-2"></i>
+                                <div>OpenStreetMap preview unavailable. Please check your internet connection.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">Delivery progress</span>
+                            <span class="small fw-semibold" id="trackingStage">Order Confirmed</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Tracking progress">
+                            <div id="trackProgress" class="progress-bar bg-warning" style="width:25%"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 tracking-stats">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body py-2">
+                                    <div class="text-muted small">Estimated arrival</div>
+                                    <div class="fw-semibold" id="deliveryEta">-- min</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body py-2">
+                                    <div class="text-muted small">Distance remaining</div>
+                                    <div class="fw-semibold" id="distanceLeft">-- km</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-utensils text-warning"></i>
+                        <span class="brand-name">RestroDining</span>Hub
+                    </h4>
+                    <p>Manage your dining experiences with our premium account system.</p>
+                    <p class="mb-1"><strong>Contact Us</strong></p>
+                    <p class="mb-1 small">Email: info@example.com</p>
+                    <p class="mb-2 small">Phone: 123-456-7890</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Account</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Profile</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Bookings</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Orders</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Favorites</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Support</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Help Center</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Privacy
+                                        Policy</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Terms of
+                                        Service</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Contact Us</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Connect</h5>
+                            <div class="social-icons">
+                                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row pt-3">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 RestroDining Hub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Premium User Account System</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        window.TRACKING_MAP_CONFIG = {{ tracking_map_json|safe }};
+        window.TRACKING_LIVE_API_URL = "{% url 'live_location_api' %}";
+        window.TRACKING_LIVE_UPDATE_API_URL = "{% url 'update_live_location_api' %}";
+        window.SERVER_ORDERS = {{ orders_json|default:"[]"|safe }};
+    </script>
+
+    <!-- Custom JS -->
+    <script src="{% static 'js/user-account.js' %}"></script>
+</body>
+
+</html>

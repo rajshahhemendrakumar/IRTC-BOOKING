@@ -1,0 +1,626 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Table | Premium Restaurant Booking | RestroDining Hub</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Flatpickr Calendar CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/table-booking.css' %}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <i class="fas fa-utensils text-warning"></i>
+                <span class="brand-name">RestroDining</span>Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'restaurants' %}">Restaurants</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#!">Book Table</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'menu' %}">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'ordering' %}">Order Online</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'user-account' %}"><i
+                                class="fas fa-user"></i>Account</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Hero Section -->
+    <section class="booking-hero">
+        <div class="container">
+            <div class="row align-items-center min-vh-80">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold mb-4">Reserve Your <span class="text-warning">Perfect</span> Table</h1>
+                    <p class="lead mb-4">Experience premium dining with our seamless table booking system. Select your
+                        restaurant, choose the perfect table, and enjoy a hassle-free reservation.</p>
+
+                    <div class="booking-steps">
+                        <div class="step active">
+                            <div class="step-circle">1</div>
+                            <div class="step-text">Choose Restaurant</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <div class="step-circle">2</div>
+                            <div class="step-text">Select Date & Time</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <div class="step-circle">3</div>
+                            <div class="step-text">Pick Your Table</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <div class="step-circle">4</div>
+                            <div class="step-text">Confirm Booking</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-restaurant-strip mt-4">
+                        <h5 class="hero-strip-title mb-3">Popular Restaurants</h5>
+                        <div class="hero-restaurant-grid">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80"
+                                alt="Fine dining restaurant interior" class="hero-restaurant-img">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80"
+                                alt="Restaurant table setup" class="hero-restaurant-img">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80"
+                                alt="Modern restaurant space" class="hero-restaurant-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Process -->
+    <section class="booking-process py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Left Column - Booking Form -->
+                <div class="col-lg-8">
+                    <div class="booking-form-container">
+                        <!-- Step 1: Choose Restaurant -->
+                        <div class="booking-step active" id="step1">
+                            <div class="step-header">
+                                <h2 class="step-title">Step 1: Choose Restaurant</h2>
+                                <p class="step-subtitle">Select your preferred dining location</p>
+                            </div>
+
+                            <div class="restaurant-selection">
+                                <div class="row g-4">
+                                    <!-- Restaurant Option 1 -->
+                                    <div class="col-md-6">
+                                        <div class="restaurant-option card" data-restaurant="1">
+                                            <div class="position-relative">
+                                                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    class="card-img-top" alt="La Bella Vista">
+                                                <div class="restaurant-badge">Open Now</div>
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">La Bella Vista</h5>
+                                                <div class="restaurant-info">
+                                                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                                    <span class="cuisine">Italian</span>
+                                                    <span class="price">Premium</span>
+                                                </div>
+                                                <p class="card-text">Premium Italian fine dining with panoramic city
+                                                    views and authentic cuisine.</p>
+                                                <div class="features">
+                                                    <span><i class="fas fa-wifi"></i> WiFi</span>
+                                                    <span><i class="fas fa-car"></i> Parking</span>
+                                                    <span><i class="fas fa-wine-glass"></i> Bar</span>
+                                                </div>
+                                                <button class="btn btn-warning w-100 mt-3 select-restaurant">
+                                                    Select This Restaurant
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Restaurant Option 2 -->
+                                    <div class="col-md-6">
+                                        <div class="restaurant-option card" data-restaurant="2">
+                                            <div class="position-relative">
+                                                <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    class="card-img-top" alt="Spice Garden">
+                                                <div class="restaurant-badge">20% Off</div>
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Spice Garden</h5>
+                                                <div class="restaurant-info">
+                                                    <span class="rating"><i class="fas fa-star"></i> 4.5</span>
+                                                    <span class="cuisine">Indian</span>
+                                                    <span class="price">Standard</span>
+                                                </div>
+                                                <p class="card-text">Authentic Indian flavors with modern presentation
+                                                    and cozy ambiance.</p>
+                                                <div class="features">
+                                                    <span><i class="fas fa-utensils"></i> Vegan</span>
+                                                    <span><i class="fas fa-baby"></i> Family</span>
+                                                    <span><i class="fas fa-wheelchair"></i> Accessible</span>
+                                                </div>
+                                                <button class="btn btn-outline-warning w-100 mt-3 select-restaurant">
+                                                    Select This Restaurant
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center mt-4">
+                                    <a href="{% url 'restaurants' %}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-search"></i> Browse More Restaurants
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Date & Time -->
+                        <div class="booking-step" id="step2">
+                            <div class="step-header">
+                                <h2 class="step-title">Step 2: Select Date & Time</h2>
+                                <p class="step-subtitle">Choose when you'd like to dine</p>
+                            </div>
+
+                            <div class="datetime-selection">
+                                <div class="row">
+                                    <!-- Calendar -->
+                                    <div class="col-md-6">
+                                        <div class="calendar-container">
+                                            <h5>Select Date</h5>
+                                            <div class="calendar" id="bookingCalendar"></div>
+                                            <div class="calendar-info">
+                                                <div class="info-item">
+                                                    <span class="dot available"></span>
+                                                    <span>Available</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="dot limited"></span>
+                                                    <span>Limited</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="dot booked"></span>
+                                                    <span>Booked</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Time Slots -->
+                                    <div class="col-md-6">
+                                        <div class="time-slots-container">
+                                            <h5>Select Time</h5>
+                                            <div class="time-slots" id="timeSlots">
+                                                <!-- Time slots will be loaded by JS -->
+                                            </div>
+
+                                            <div class="party-size mt-4">
+                                                <h5>Party Size</h5>
+                                                <div class="party-selector">
+                                                    <button class="btn btn-outline-secondary" id="decreaseGuests">
+                                                        <i class="fas fa-minus"></i>
+                                                    </button>
+                                                    <div class="party-display">
+                                                        <span id="guestCount">2</span>
+                                                        <small>Guests</small>
+                                                    </div>
+                                                    <button class="btn btn-outline-secondary" id="increaseGuests">
+                                                        <i class="fas fa-plus"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="selected-info mt-4">
+                                    <div class="selected-item">
+                                        <strong>Restaurant:</strong>
+                                        <span id="selectedRestaurant">La Bella Vista</span>
+                                    </div>
+                                    <div class="selected-item">
+                                        <strong>Date:</strong>
+                                        <span id="selectedDate">Not selected</span>
+                                    </div>
+                                    <div class="selected-item">
+                                        <strong>Time:</strong>
+                                        <span id="selectedTime">Not selected</span>
+                                    </div>
+                                    <div class="selected-item">
+                                        <strong>Guests:</strong>
+                                        <span id="selectedGuests">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Table Selection -->
+                        <div class="booking-step" id="step3">
+                            <div class="step-header">
+                                <h2 class="step-title">Step 3: Choose Your Table</h2>
+                                <p class="step-subtitle">Select your preferred table in our virtual restaurant layout
+                                </p>
+                            </div>
+
+                            <div class="table-selection">
+                                <div class="restaurant-layout">
+                                    <div class="layout-header">
+                                        <h5>Restaurant Floor Plan</h5>
+                                        <div class="layout-info">
+                                            <span class="table-status available"><i class="fas fa-square"></i>
+                                                Available</span>
+                                            <span class="table-status selected"><i class="fas fa-square"></i>
+                                                Selected</span>
+                                            <span class="table-status booked"><i class="fas fa-square"></i>
+                                                Booked</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="layout-container">
+                                        <!-- Windows Area -->
+                                        <div class="area windows-area">
+                                            <div class="area-label">Window View</div>
+                                            <div class="tables-grid">
+                                                <!-- Tables will be generated by JS -->
+                                            </div>
+                                        </div>
+
+                                        <!-- Center Area -->
+                                        <div class="area center-area">
+                                            <div class="area-label">Main Dining</div>
+                                            <div class="tables-grid">
+                                                <!-- Tables will be generated by JS -->
+                                            </div>
+                                        </div>
+
+                                        <!-- Private Area -->
+                                        <div class="area private-area">
+                                            <div class="area-label">Private Section</div>
+                                            <div class="tables-grid">
+                                                <!-- Tables will be generated by JS -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="layout-footer">
+                                        <div class="table-details" id="tableDetails">
+                                            <h6>Table Details</h6>
+                                            <p class="text-muted">Select a table to view details</p>
+                                        </div>
+
+                                        <div class="table-actions">
+                                            <button class="btn btn-outline-secondary" id="clearSelection">
+                                                <i class="fas fa-times"></i> Clear Selection
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Confirm Booking -->
+                        <div class="booking-step" id="step4">
+                            <div class="step-header">
+                                <h2 class="step-title">Step 4: Confirm Your Booking</h2>
+                                <p class="step-subtitle">Review and complete your reservation</p>
+                            </div>
+
+                            <div class="booking-summary">
+                                <div class="summary-card">
+                                    <div class="summary-header">
+                                        <h4>Booking Summary</h4>
+                                        <div class="booking-id">#RDH-2023-8765</div>
+                                    </div>
+
+                                    <div class="summary-details">
+                                        <div class="detail-item">
+                                            <span>Restaurant</span>
+                                            <span id="summaryRestaurant">La Bella Vista</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Date & Time</span>
+                                            <span id="summaryDateTime">Monday, Dec 15 &bull; 7:00 PM</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Party Size</span>
+                                            <span id="summaryGuests">2 Guests</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Table Number</span>
+                                            <span id="summaryTable">A3 (Window View)</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Duration</span>
+                                            <span>2 Hours</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Special Requests</span>
+                                            <span id="summaryRequests">None</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="summary-total">
+                                        <div class="total-label">Booking Fee</div>
+                                        <div class="total-amount">&#8377;900.00</div>
+                                    </div>
+
+                                    <div class="summary-note">
+                                        <i class="fas fa-info-circle"></i>
+                                        Booking fee will be deducted from your final bill
+                                    </div>
+                                </div>
+
+                                <!-- Personal Details Form -->
+                                <div class="personal-details mt-4">
+                                    <h5>Personal Information</h5>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Full Name *</label>
+                                            <input type="text" class="form-control" id="fullName"
+                                                placeholder="Enter your full name">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Phone Number *</label>
+                                            <input type="tel" class="form-control" id="phoneNumber"
+                                                placeholder="Enter phone number">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="emailAddress"
+                                                placeholder="Enter email address">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Occasion (Optional)</label>
+                                            <select class="form-select" id="occasion">
+                                                <option value="">Select occasion</option>
+                                                <option value="anniversary">Anniversary</option>
+                                                <option value="birthday">Birthday</option>
+                                                <option value="business">Business Meeting</option>
+                                                <option value="date">Romantic Date</option>
+                                                <option value="family">Family Dinner</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Special Requests</label>
+                                            <textarea class="form-control" id="specialRequests" rows="3"
+                                                placeholder="Any special requests or dietary restrictions..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-check mt-3">
+                                        <input class="form-check-input" type="checkbox" id="termsAgree">
+                                        <label class="form-check-label" for="termsAgree">
+                                            I agree to the <a href="#" class="text-warning">Terms & Conditions</a> and
+                                            <a href="#" class="text-warning">Cancellation Policy</a>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Progress & Actions -->
+                <div class="col-lg-4">
+                    <div class="booking-sidebar">
+                        <!-- Progress Summary -->
+                        <div class="progress-summary">
+                            <h4>Your Booking Progress</h4>
+                            <div class="progress">
+                                <div class="progress-bar" id="bookingProgress" style="width: 25%"></div>
+                            </div>
+                            <div class="progress-steps">
+                                <div class="progress-step active">Restaurant</div>
+                                <div class="progress-step">Date & Time</div>
+                                <div class="progress-step">Table</div>
+                                <div class="progress-step">Confirm</div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions mt-4">
+                            <h5>Quick Actions</h5>
+                            <button class="btn btn-outline-warning w-100 mb-2" onclick="modifyBooking()">
+                                <i class="fas fa-edit"></i> Modify Booking
+                            </button>
+                            <button class="btn btn-outline-warning w-100 mb-2" onclick="saveForLater()">
+                                <i class="fas fa-bookmark"></i> Save for Later
+                            </button>
+                            <button class="btn btn-outline-warning w-100" onclick="callRestaurant()">
+                                <i class="fas fa-phone"></i> Call Restaurant
+                            </button>
+                        </div>
+
+                        <!-- Booking Tips -->
+                        <div class="booking-tips mt-4">
+                            <h5><i class="fas fa-lightbulb text-warning"></i> Booking Tips</h5>
+                            <ul class="tips-list">
+                                <li>Book at least 2 hours in advance</li>
+                                <li>Check cancellation policy</li>
+                                <li>Arrive 10 minutes early</li>
+                                <li>Special requests are subject to availability</li>
+                            </ul>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="booking-navigation mt-4">
+                            <button class="btn btn-secondary w-100 mb-2" id="prevStep" disabled>
+                                <i class="fas fa-arrow-left"></i> Previous Step
+                            </button>
+                            <button class="btn btn-warning w-100" id="nextStep">
+                                Next Step <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="btn btn-success w-100 mt-2 d-none" id="confirmBooking">
+                                <i class="fas fa-check-circle"></i> Confirm Booking
+                            </button>
+                        </div>
+
+                        <!-- Need Help? -->
+                        <div class="help-section mt-4">
+                            <div class="card border-warning">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-question-circle text-warning display-6 mb-3"></i>
+                                    <h6>Need Help?</h6>
+                                    <p class="small">Our team is here to assist you</p>
+                                    <button class="btn btn-outline-warning btn-sm" onclick="openLiveChat()">
+                                        <i class="fas fa-comments"></i> Live Chat
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-utensils text-warning"></i>
+                        <span class="brand-name">RestroDining</span>Hub
+                    </h4>
+                    <p>Book your perfect dining experience with our premium reservation system.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Booking Info</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">How to Book</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Cancellation
+                                        Policy</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">FAQ</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Group
+                                        Bookings</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Support</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Contact Us</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Help Center</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Privacy
+                                        Policy</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Terms</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Connect</h5>
+                            <div class="social-icons">
+                                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row pt-3">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 RestroDining Hub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Premium Table Booking System</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="mt-4">Booking Confirmed!</h3>
+                    <p class="text-muted">Your table has been successfully reserved.</p>
+
+                    <div class="booking-confirmation mt-4">
+                        <div class="confirmation-item">
+                            <strong>Booking ID:</strong>
+                            <span id="confirmationId">#RDH-2023-8765</span>
+                        </div>
+                        <div class="confirmation-item">
+                            <strong>Restaurant:</strong>
+                            <span id="confirmationRestaurant">La Bella Vista</span>
+                        </div>
+                        <div class="confirmation-item">
+                            <strong>Date & Time:</strong>
+                            <span id="confirmationDateTime">Monday, Dec 15 &bull; 7:00 PM</span>
+                        </div>
+                        <div class="confirmation-item">
+                            <strong>Table:</strong>
+                            <span id="confirmationTable">A3 (Window View)</span>
+                        </div>
+                    </div>
+
+                    <div class="confirmation-actions mt-4">
+                        <button class="btn btn-warning" onclick="viewBooking()">
+                            <i class="fas fa-eye"></i> View Booking
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="downloadTicket()">
+                            <i class="fas fa-download"></i> Download Ticket
+                        </button>
+                    </div>
+
+                    <p class="small text-muted mt-4">
+                        <i class="fas fa-info-circle"></i>
+                        Confirmation email sent to your registered email address
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{% static 'js/table-booking.js' %}"></script>
+</body>
+
+</html>
+
+
+

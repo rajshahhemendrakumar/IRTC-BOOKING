@@ -1,0 +1,491 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Premium Restaurant Menu | RestroDining Hub</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <i class="fas fa-utensils text-warning"></i>
+                <span class="brand-name">RestroDining</span>Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'index'%}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'restaurants' %}">Restaurants</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'table-booking'%}">Book Table</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'menu'%}">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'ordering' %}">Order Online</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="{% url 'ordering' %}" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'user-account' %}"><i class="fas fa-user"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Hero Section -->
+    <section class="menu-hero">
+        <div class="container">
+            <div class="row align-items-center min-vh-60">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold mb-4">Our <span class="text-warning">Exquisite</span> Menu</h1>
+                    <p class="lead mb-4">Discover our carefully crafted dishes made with the finest ingredients and
+                        authentic recipes.</p>
+
+                    <!-- Restaurant Selector -->
+                    <div class="restaurant-selector">
+                        <div class="selector-card">
+                            <div class="restaurant-active">
+                                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                    alt="La Bella Vista" class="restaurant-img" id="activeRestaurantImage">
+                                <div class="restaurant-info">
+                                    <h5 class="mb-1" id="activeRestaurantName">La Bella Vista</h5>
+                                    <p class="mb-0 text-muted" id="activeRestaurantMeta">Italian Fine Dining | Premium</p>
+                                </div>
+                                <select class="form-select form-select-sm restaurant-change-select" id="restaurantSelect"
+                                    onchange="changeRestaurant(this.value)">
+                                    <option value="1" selected>La Bella Vista</option>
+                                    <option value="2">Spice Garden</option>
+                                    <option value="3">Ocean Pearl</option>
+                                    <option value="4">Urban Grill House</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-restaurant-strip mt-4">
+                        <h5 class="hero-strip-title mb-3" id="heroStripTitle">Popular Restaurants</h5>
+                        <div class="hero-restaurant-grid">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80"
+                                alt="Fine dining restaurant interior" class="hero-restaurant-img" id="heroStripImage1">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80"
+                                alt="Restaurant table setup" class="hero-restaurant-img" id="heroStripImage2">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80"
+                                alt="Modern restaurant space" class="hero-restaurant-img" id="heroStripImage3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Content -->
+    <section class="menu-content py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Left Column - Menu Categories -->
+                <div class="col-lg-3">
+                    <div class="menu-sidebar">
+                        <!-- Categories Navigation -->
+                        <div class="categories-nav">
+                            <h5 class="sidebar-title">Categories</h5>
+                            <div class="nav-list" id="categoryNav">
+                                <!-- Categories will be loaded by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Filters -->
+                        <div class="filters-section">
+                            <h5 class="sidebar-title">Filters</h5>
+
+                            <!-- Price Range -->
+                            <div class="filter-group">
+                                <h6>Price Range</h6>
+                                <div class="price-slider">
+                                    <input type="range" class="form-range" min="0" max="4500" step="450" id="priceRange">
+                                    <div class="price-values">
+                                        <span>&#8377;0</span>
+                                        <span>&#8377;4500+</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dietary Preferences -->
+                            <div class="filter-group">
+                                <h6>Dietary</h6>
+                                <div class="filter-options">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="vegFilter" checked>
+                                        <label class="form-check-label" for="vegFilter">
+                                            <i class="fas fa-circle veg-icon"></i> Vegetarian
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="nonvegFilter" checked>
+                                        <label class="form-check-label" for="nonvegFilter">
+                                            <i class="fas fa-circle nonveg-icon"></i> Non-Vegetarian
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="veganFilter">
+                                        <label class="form-check-label" for="veganFilter">
+                                            <i class="fas fa-leaf vegan-icon"></i> Vegan
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="spicyFilter">
+                                        <label class="form-check-label" for="spicyFilter">
+                                            <i class="fas fa-pepper-hot spicy-icon"></i> Spicy
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chef's Specials Filter -->
+                            <div class="filter-group">
+                                <h6>Special Tags</h6>
+                                <div class="filter-options">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="chefSpecialFilter">
+                                        <label class="form-check-label" for="chefSpecialFilter">
+                                            <i class="fas fa-star text-warning"></i> Chef's Special
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="popularFilter">
+                                        <label class="form-check-label" for="popularFilter">
+                                            <i class="fas fa-fire text-danger"></i> Most Popular
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="newFilter">
+                                        <label class="form-check-label" for="newFilter">
+                                            <i class="fas fa-certificate text-primary"></i> New Items
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sort Options -->
+                            <div class="filter-group">
+                                <h6>Sort By</h6>
+                                <select class="form-select" id="sortOptions">
+                                    <option value="popular">Most Popular</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="name">Name: A to Z</option>
+                                    <option value="newest">Newest First</option>
+                                </select>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="filter-actions">
+                                <button class="btn btn-warning w-100 mb-2" onclick="applyFilters()">
+                                    <i class="fas fa-filter"></i> Apply Filters
+                                </button>
+                                <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                                    <i class="fas fa-redo"></i> Reset All
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cart Summary -->
+                        <div class="cart-summary">
+                            <h5 class="sidebar-title">Your Order</h5>
+                            <div class="cart-items" id="cartItems">
+                                <!-- Cart items will be loaded by JS -->
+                                <div class="empty-cart">
+                                    <i class="fas fa-shopping-basket"></i>
+                                    <p>Your cart is empty</p>
+                                </div>
+                            </div>
+                            <div class="cart-total">
+                                <div class="total-item">
+                                    <span>Subtotal</span>
+                                    <span id="cartSubtotal">&#8377;0.00</span>
+                                </div>
+                                <div class="total-item">
+                                    <span>Tax (10%)</span>
+                                    <span id="cartTax">&#8377;0.00</span>
+                                </div>
+                                <div class="total-item total">
+                                    <span>Total</span>
+                                    <span id="cartTotal">&#8377;0.00</span>
+                                </div>
+                            </div>
+                            <div class="cart-actions">
+                                <button class="btn btn-warning w-100 mb-2" onclick="viewCart()">
+                                    <i class="fas fa-shopping-cart"></i> View Cart
+                                </button>
+                                <button class="btn btn-outline-warning w-100" onclick="checkout()">
+                                    <i class="fas fa-credit-card"></i> Checkout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Menu Items -->
+                <div class="col-lg-9">
+                    <!-- Menu Header -->
+                    <div class="menu-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h2 class="menu-title">Full Menu</h2>
+                                <p class="menu-subtitle" id="itemCount">25 items available</p>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <div class="search-box">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Search menu items..."
+                                            id="menuSearch">
+                                        <button class="btn btn-warning" onclick="searchMenu()">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                        <button class="btn btn-outline-warning" type="button" id="voiceOrderButton"
+                                            onclick="startVoiceOrder()" title="Voice Order">
+                                            <i class="fas fa-microphone"></i>
+                                        </button>
+                                    </div>
+                                    <div class="small text-muted mt-2" id="voiceOrderStatus">
+                                        Tap mic and say: "Add 2 Black Truffle Pasta"
+                                    </div>
+                                    <div class="voice-help mt-2">
+                                        <div><strong>Voice Order:</strong> Click mic -> allow microphone -> speak item + quantity.</div>
+                                        <div>Chrome setting: Site settings -> Microphone -> <strong>Allow</strong>.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Menu Categories -->
+                    <div class="menu-categories" id="menuCategories">
+                        <!-- Categories will be loaded by JS -->
+                    </div>
+
+                    <!-- Featured Specials -->
+                    <div class="featured-specials">
+                        <div class="special-header">
+                            <h3><i class="fas fa-crown text-warning"></i> Today's Specials</h3>
+                            <p>Chef's recommendations for today</p>
+                        </div>
+                        <div class="row g-4" id="featuredSpecials">
+                            <!-- Featured items will be loaded by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Dietary Information -->
+                    <div class="dietary-info">
+                        <h5>Dietary Information</h5>
+                        <div class="info-icons">
+                            <div class="info-icon">
+                                <i class="fas fa-circle veg-icon"></i>
+                                <span>Vegetarian</span>
+                            </div>
+                            <div class="info-icon">
+                                <i class="fas fa-circle nonveg-icon"></i>
+                                <span>Non-Vegetarian</span>
+                            </div>
+                            <div class="info-icon">
+                                <i class="fas fa-leaf vegan-icon"></i>
+                                <span>Vegan</span>
+                            </div>
+                            <div class="info-icon">
+                                <i class="fas fa-pepper-hot spicy-icon"></i>
+                                <span>Spicy</span>
+                            </div>
+                            <div class="info-icon">
+                                <i class="fas fa-star text-warning"></i>
+                                <span>Chef's Special</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <div class="row g-0">
+                        <div class="col-md-6">
+                            <img src="" class="img-fluid modal-image" id="modalItemImage" alt="">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="modal-details p-4">
+                                <button type="button" class="btn-close float-end" data-bs-dismiss="modal"></button>
+
+                                <h3 class="modal-item-title" id="modalItemTitle"></h3>
+                                <div class="modal-item-rating mb-3">
+                                    <span class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </span>
+                                    <span class="rating-text">(45 reviews)</span>
+                                </div>
+
+                                <div class="modal-item-price">
+                                    <span class="price">&#8377;2249.10</span>
+                                    <span class="original-price">&#8377;2699.10</span>
+                                </div>
+
+                                <p class="modal-item-description" id="modalItemDescription"></p>
+
+                                <div class="modal-item-details">
+                                    <div class="detail-item">
+                                        <strong>Category:</strong>
+                                        <span id="modalItemCategory"></span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Dietary:</strong>
+                                        <span id="modalItemDietary"></span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Preparation Time:</strong>
+                                        <span>15-20 minutes</span>
+                                    </div>
+                                </div>
+
+                                <div class="customization-section">
+                                    <h6>Customizations</h6>
+                                    <div class="custom-options" id="customOptions">
+                                        <!-- Custom options will be loaded by JS -->
+                                    </div>
+                                </div>
+
+                                <div class="quantity-selector">
+                                    <h6>Quantity</h6>
+                                    <div class="quantity-controls">
+                                        <button class="btn btn-outline-secondary" onclick="decreaseQuantity()">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="text" class="quantity-input" value="1" id="itemQuantity" readonly>
+                                        <button class="btn btn-outline-secondary" onclick="increaseQuantity()">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="special-requests mt-4">
+                                    <label class="form-label">Special Instructions</label>
+                                    <textarea class="form-control" rows="2"
+                                        placeholder="Any special requests or dietary restrictions..."></textarea>
+                                </div>
+
+                                <div class="modal-actions mt-4">
+                                    <button class="btn btn-warning w-100 py-3" onclick="addToCartFromModal()">
+                                        <i class="fas fa-plus"></i> Add to Cart - <span
+                                            id="modalTotalPrice">&#8377;2249.10</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-utensils text-warning"></i>
+                        <span class="brand-name">RestroDining</span>Hub
+                    </h4>
+                    <p>Explore our premium menu featuring exquisite dishes crafted by master chefs.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Menu Categories</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Starters</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Main Course</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Desserts</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Beverages</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Information</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Allergen
+                                        Info</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Nutrition
+                                        Guide</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Chef's Story</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Seasonal
+                                        Menu</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Connect</h5>
+                            <div class="social-icons">
+                                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row pt-3">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 RestroDining Hub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Premium Menu Experience</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        window.IS_AUTHENTICATED = {% if user.is_authenticated %}true{% else %}false{% endif %};
+    </script>
+    <!-- Custom JS -->
+    <script src="{% static 'js/menu.js' %}"></script>
+</body>
+
+</html>
+

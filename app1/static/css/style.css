@@ -1,0 +1,328 @@
+:root {
+    --primary-color: #FFC107;
+    --secondary-color: #212529;
+    --accent-color: #FF6B6B;
+    --light-color: #F8F9FA;
+    --dark-color: #343A40;
+    --success-color: #28A745;
+    --info-color: #17A2B8;
+}
+
+/* =======================
+   General Styles
+======================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-color);
+    padding-top: 90px; /* Space for fixed navbar */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* Give all sections consistent breathing room */
+section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* =======================
+   Navigation
+======================= */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    min-height: 80px;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.brand-name {
+    color: var(--primary-color);
+}
+
+.brand-text {
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    height: 80px;
+    padding: 0 1rem !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* =======================
+   Hero Section
+======================= */
+.hero-section {
+    background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.min-vh-80 {
+    min-height: 80vh;
+}
+
+.search-box {
+    background-color: white;
+    border-left: 5px solid var(--primary-color);
+}
+
+/* Control hero image size */
+.hero-image img {
+    max-height: 450px;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* =======================
+   Restaurant Cards
+======================= */
+.restaurant-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    border-radius: 15px !important;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Force all card images to same size */
+.restaurant-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.restaurant-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Make card body layout consistent */
+.restaurant-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.restaurant-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.rating-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.rating-badge i {
+    color: var(--primary-color);
+}
+
+/* =======================
+   Steps Section
+======================= */
+.step-card {
+    background-color: white;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+}
+
+.step-number {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    background-color: var(--primary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.step-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-top: 1rem;
+}
+
+/* =======================
+   Buttons
+======================= */
+.btn-warning {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--dark-color);
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+.btn-outline-warning {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--primary-color);
+    color: var(--dark-color);
+    transform: translateY(-2px);
+}
+
+/* =======================
+   Footer
+======================= */
+.footer {
+    background-color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+
+.footer a:hover {
+    color: var(--primary-color) !important;
+}
+
+.footer h4,
+.footer h5 {
+    margin-bottom: 1rem;
+}
+
+.footer p {
+    color: #ddd;
+}
+
+.footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    transition: all 0.3s ease;
+    margin-right: 8px;
+}
+
+.social-icons a:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* =======================
+   Section Headers
+======================= */
+.section-header {
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* =======================
+   Offer Cards
+======================= */
+.offer-card {
+    transition: transform 0.3s ease;
+}
+
+.offer-card:hover {
+    transform: scale(1.03);
+}
+
+/* =======================
+   Responsive Fixes
+======================= */
+@media (max-width: 991px) {
+    .navbar-nav .nav-link {
+        height: auto;
+        padding: 0.7rem 1rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-image img {
+        max-height: 300px;
+    }
+
+    .hero-section .hero-image {
+        margin-top: 2rem;
+    }
+}

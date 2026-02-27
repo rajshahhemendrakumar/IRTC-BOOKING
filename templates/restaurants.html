@@ -1,0 +1,518 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bella Vista | Premium Italian Restaurant | RestroDining Hub</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/restaurant.css' %}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <i class="fas fa-utensils text-warning"></i>
+                <span class="brand-name">RestroDining</span>Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'restaurants' %}">Restaurants</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% if user.is_authenticated %}{% url 'table-booking' %}{% else %}{% url 'login' %}?next={% url 'table-booking' %}{% endif %}">Book Table</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% if user.is_authenticated %}{% url 'menu' %}{% else %}{% url 'login' %}?next={% url 'menu' %}{% endif %}">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% if user.is_authenticated %}{% url 'ordering' %}{% else %}{% url 'login' %}?next={% url 'ordering' %}{% endif %}">Order Online</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% if user.is_authenticated %}{% url 'user-account' %}{% else %}{% url 'login' %}?next={% url 'user-account' %}{% endif %}">Account</a></li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Signup</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Restaurant Hero Section -->
+    <section class="restaurant-hero">
+        <div class="container">
+            <div class="restaurant-header">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h1 class="restaurant-title">La Bella Vista</h1>
+                        <p class="restaurant-subtitle">Authentic Italian Fine Dining with Panoramic City Views</p>
+
+                        <div class="restaurant-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.8 (1,247 reviews)</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>123 Downtown Avenue</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Open Now &bull; 11AM - 11PM</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-tag"></i>
+                                <span>Premium &bull; Italian Fine Dining</span>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-features mb-4">
+                            <span class="feature-badge"><i class="fas fa-wifi"></i> Free WiFi</span>
+                            <span class="feature-badge"><i class="fas fa-car"></i> Valet Parking</span>
+                            <span class="feature-badge"><i class="fas fa-wine-glass-alt"></i> Premium Bar</span>
+                            <span class="feature-badge"><i class="fas fa-music"></i> Live Music</span>
+                            <span class="feature-badge"><i class="fas fa-snowflake"></i> AC</span>
+                        </div>
+                    </div>
+
+                    <div class="restaurant-rating-box text-center">
+                        <div class="rating-score">4.8</div>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="rating-text">Excellent</div>
+                        <button class="btn btn-outline-warning btn-sm mt-2" onclick="openReviews()">
+                            <i class="fas fa-comment-alt"></i> 1,247 Reviews
+                        </button>
+                    </div>
+                </div>
+
+                <div class="restaurant-actions">
+                    <button class="btn btn-warning action-btn" onclick="bookTable()">
+                        <i class="fas fa-calendar-check"></i> Book Table Now
+                    </button>
+                    <button class="btn btn-outline-warning action-btn" onclick="viewMenu()">
+                        <i class="fas fa-book-open"></i> View Full Menu
+                    </button>
+                    <button class="btn btn-outline-light action-btn" onclick="orderOnline()">
+                        <i class="fas fa-shopping-cart"></i> Order Online
+                    </button>
+                    <button class="btn btn-outline-light action-btn" onclick="shareRestaurant()">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Content -->
+    <section class="restaurant-content py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-8">
+                    <!-- About Section -->
+                    <div class="section-card">
+                        <h2 class="section-title">About Restaurant</h2>
+                        <p class="lead">Experience the taste of Italy in the heart of the city. La Bella Vista offers an
+                            unforgettable dining experience with authentic Italian cuisine prepared by our
+                            Michelin-starred chef.</p>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-history text-warning me-2"></i> Our Story</h5>
+                                <p>Established in 1995, we've been serving authentic Italian flavors for over 25 years.
+                                    Our recipes have been passed down through generations.</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-award text-warning me-2"></i> Awards</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-star text-warning"></i> Michelin Star 2020-2023</li>
+                                    <li><i class="fas fa-trophy text-warning"></i> Best Italian Restaurant 2022</li>
+                                    <li><i class="fas fa-medal text-warning"></i> Wine Spectator Award 2021</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Section -->
+                    <div class="section-card">
+                        <h2 class="section-title">Gallery</h2>
+                        <div class="gallery-grid">
+                            <div class="gallery-item" onclick="openGallery(0)">
+                                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Restaurant Interior">
+                            </div>
+                            <div class="gallery-item" onclick="openGallery(1)">
+                                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Food Presentation">
+                            </div>
+                            <div class="gallery-item" onclick="openGallery(2)">
+                                <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Dining Area">
+                            </div>
+                            <div class="gallery-item" onclick="openGallery(3)">
+                                <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Seafood Special">
+                            </div>
+                            <div class="gallery-item" onclick="openGallery(4)">
+                                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Pizza Oven">
+                            </div>
+                            <div class="gallery-item" onclick="openGallery(5)">
+                                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    alt="Gourmet Dish">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Menu -->
+                    <div class="section-card">
+                        <h2 class="section-title">Featured Dishes</h2>
+
+                        <div class="menu-category">
+                            <h3 class="category-title"><i class="fas fa-pizza-slice"></i> Signature Pasta & Pizza</h3>
+                            <div class="row g-4">
+                                <!-- Menu Item 1 -->
+                                <div class="col-md-6">
+                                    <div class="menu-item-card card shadow-sm">
+                                        <div class="position-relative">
+                                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                class="menu-item-img card-img-top" alt="Truffle Pasta">
+                                            <div class="menu-item-badge">Chef's Special</div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <h5 class="card-title mb-0">Black Truffle Pasta</h5>
+                                                <i class="veg-icon fas fa-circle"></i>
+                                            </div>
+                                            <p class="card-text text-muted">Handmade pasta with imported Italian black
+                                                truffle, cream, and parmesan.</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="price-tag">&#8377;2249.10</span>
+                                                <button class="btn btn-warning btn-sm add-to-cart-btn"
+                                                    onclick="addToCart(1)">
+                                                    <i class="fas fa-plus"></i> Add to Cart
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Menu Item 2 -->
+                                <div class="col-md-6">
+                                    <div class="menu-item-card card shadow-sm">
+                                        <div class="position-relative">
+                                            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                class="menu-item-img card-img-top" alt="Margherita Pizza">
+                                            <div class="menu-item-badge">Popular</div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <h5 class="card-title mb-0">Wood-fired Margherita</h5>
+                                                <i class="veg-icon fas fa-circle"></i>
+                                            </div>
+                                            <p class="card-text text-muted">Classic pizza with San Marzano tomatoes,
+                                                fresh mozzarella, and basil.</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="price-tag">&#8377;1709.10</span>
+                                                <button class="btn btn-warning btn-sm add-to-cart-btn"
+                                                    onclick="addToCart(2)">
+                                                    <i class="fas fa-plus"></i> Add to Cart
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Section -->
+                    <div class="section-card">
+                        <h2 class="section-title">Customer Reviews</h2>
+
+                        <!-- Review Stats -->
+                        <div class="review-stats mb-4">
+                            <div class="row">
+                                <div class="col-md-3 text-center">
+                                    <div class="display-4 fw-bold">4.8</div>
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <div class="text-muted">1,247 reviews</div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="rating-bars">
+                                        <!-- Rating bars will be populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review List -->
+                        <div class="review-list" id="reviewList">
+                            <!-- Reviews will be loaded by JS -->
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button class="btn btn-outline-warning" onclick="loadMoreReviews()">
+                                <i class="fas fa-sync-alt"></i> Load More Reviews
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-4">
+                    Table Booking Widget
+                    <div class="booking-widget section-card">
+                        <h2 class="section-title mb-4">Book a Table</h2>
+
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="bookingDate" min="2023-01-01">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Time</label>
+                            <select class="form-select" id="bookingTime">
+                                <option value="">Select Time</option>
+                                <option>11:00 AM</option>
+                                <option>12:00 PM</option>
+                                <option>1:00 PM</option>
+                                <option>2:00 PM</option>
+                                <option>7:00 PM</option>
+                                <option>8:00 PM</option>
+                                <option>9:00 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Guests</label>
+                            <div class="input-group">
+                                <button class="btn btn-outline-secondary" type="button" onclick="changeGuests(-1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="text" class="form-control text-center" id="guestCount" value="2" readonly>
+                                <button class="btn btn-outline-secondary" type="button" onclick="changeGuests(1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Table Preference</label>
+                            <div class="table-options">
+                                <button class="btn btn-outline-secondary table-option active"
+                                    onclick="selectTable('window')">
+                                    <i class="fas fa-window-maximize"></i> Window
+                                </button>
+                                <button class="btn btn-outline-secondary table-option" onclick="selectTable('private')">
+                                    <i class="fas fa-user-friends"></i> Private
+                                </button>
+                                <button class="btn btn-outline-secondary table-option" onclick="selectTable('outdoor')">
+                                    <i class="fas fa-umbrella-beach"></i> Outdoor
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-warning w-100 py-3" onclick="checkAvailability()">
+                            <i class="fas fa-search"></i> Check Availability
+                        </button>
+                    </div>
+
+                    <!-- Opening Hours -->
+                    <div class="section-card">
+                        <h2 class="section-title mb-4">Opening Hours</h2>
+                        <div class="opening-hours">
+                            <div class="day-row">
+                                <span>Monday - Thursday</span>
+                                <span class="fw-bold">11:00 AM - 10:00 PM</span>
+                            </div>
+                            <div class="day-row">
+                                <span>Friday - Saturday</span>
+                                <span class="fw-bold">11:00 AM - 11:00 PM</span>
+                            </div>
+                            <div class="day-row">
+                                <span>Sunday</span>
+                                <span class="fw-bold">12:00 PM - 9:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="section-card">
+                        <h2 class="section-title mb-4">Location</h2>
+                        <div class="map-placeholder" id="mapPlaceholder">
+                            <div class="map-static">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <p>123 Downtown Avenue, City Center</p>
+                                <button class="btn btn-sm btn-outline-warning mt-2" onclick="openDirections()">
+                                    <i class="fas fa-directions"></i> Get Directions
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="contact-info mt-4">
+                            <p><i class="fas fa-phone text-warning me-2"></i> +1 (555) 123-4567</p>
+                            <p><i class="fas fa-envelope text-warning me-2"></i> info@labelvista.com</p>
+                            <p><i class="fas fa-globe text-warning me-2"></i> www.labelvista.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="section-card">
+                        <h2 class="section-title mb-4">Quick Actions</h2>
+                        <div class="quick-links">
+                            <a href="{% url 'menu' %}" class="quick-link">
+                                <i class="fas fa-book-open"></i>
+                                <span>View Full Menu</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                            <a href="{% url 'ordering' %}" class="quick-link">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Order Online</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                            <a href="#" class="quick-link" onclick="downloadMenu()">
+                                <i class="fas fa-download"></i>
+                                <span>Download Menu PDF</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                            <a href="#" class="quick-link" onclick="makeReservation()">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Call for Reservation</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-utensils text-warning"></i>
+                        <span class="brand-name">RestroDining</span>Hub
+                    </h4>
+                    <p>Discover premium dining experiences with our restaurant booking and ordering platform.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Restaurant</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">About Us</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Careers</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Press</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Blog</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Support</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Contact Us</a>
+                                </li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">FAQs</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Privacy
+                                        Policy</a></li>
+                                <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Terms</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <h5 class="mb-3">Connect</h5>
+                            <div class="social-icons">
+                                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row pt-3">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 RestroDining Hub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">La Bella Vista Restaurant Page</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal fade" id="galleryModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <img src="" class="img-fluid" id="modalImage" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Table Available!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Great! We have tables available for your selected time.</p>
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> Table for <span id="modalGuests">2</span> confirmed for
+                        <span id="modalDate">Today</span> at <span id="modalTime">7:00 PM</span>
+                    </div>
+                    <button class="btn btn-warning w-100 mt-3" onclick="proceedToBooking()">
+                        Proceed to Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        window.IS_AUTHENTICATED = {% if user.is_authenticated %}true{% else %}false{% endif %};
+    </script>
+    <!-- Custom JS -->
+    <script src="{% static 'js/restaurant.js' %}"></script>
+</body>
+
+</html>

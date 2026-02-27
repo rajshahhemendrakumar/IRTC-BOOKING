@@ -1,0 +1,51 @@
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .hero-section .row {
+        text-align: center;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .search-box {
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 66px;
+    }
+
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .quick-actions .btn {
+        margin-bottom: 10px;
+    }
+
+    .step-card {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .restaurant-card img {
+        height: 180px;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .footer .col-lg-4,
+    .footer .col-lg-3 {
+        margin-bottom: 2rem;
+    }
+}
