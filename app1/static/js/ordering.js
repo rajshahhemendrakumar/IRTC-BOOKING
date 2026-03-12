@@ -846,10 +846,12 @@ function trackOrder() {
     showNotification('Redirecting to order tracking...', 'info');
 
     const confirmationOrderId = document.getElementById('confirmationOrderId')?.textContent || '';
+    const isSyntheticDemoId = /^ORD-\d{4}-\d{4}$/.test(confirmationOrderId);
+    const trackValue = isSyntheticDemoId ? 'latest' : confirmationOrderId;
 
     // Redirect to account orders and open tracking panel
     setTimeout(() => {
-        window.location.href = `/user-account/?tab=orders&track=${encodeURIComponent(confirmationOrderId)}`;
+        window.location.href = `/user-account/?tab=orders&track=${encodeURIComponent(trackValue)}`;
     }, 1500);
 }
 

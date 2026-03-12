@@ -15,6 +15,7 @@ from .models import Restaurant, MenuItem, TableBooking, Order, OrderItem, PromoC
 
 
 AHMEDABAD_DEFAULT = {"lat": 23.0225, "lng": 72.5714}
+DELIVERY_PARTNERS = ["Ravi Sharma", "Anita Patel", "Kabir Singh", "Nisha Verma"]
 
 
 def _haversine_km(point_a, point_b):
@@ -36,6 +37,20 @@ def _build_tracking_map_context():
         "restaurant": restaurant,
         "destination": destination,
     }
+
+
+def _default_delivery_partner(order):
+    if not order:
+        return DELIVERY_PARTNERS[0]
+    return DELIVERY_PARTNERS[(order.id - 1) % len(DELIVERY_PARTNERS)]
+
+
+def _default_receiving_partner(user):
+    full_name = (user.get_full_name() or "").strip()
+    if full_name:
+        return full_name
+    username = (user.username or "").strip()
+    return username or "Customer"
 
 
 def _serialize_order(order):
@@ -62,6 +77,9 @@ def _serialize_order(order):
         "status": order.status,
         "deliveryType": "delivery",
         "deliveryAddress": f"{order.restaurant.location}, Ahmedabad",
+        "destinationLabel": f"{order.restaurant.location}, Ahmedabad",
+        "deliveryPartner": _default_delivery_partner(order),
+        "receivingPartner": _default_receiving_partner(order.user),
     }
 
 
@@ -402,6 +420,9 @@ def live_location_api(request):
             "distance_km": round(remaining_km, 2),
             "eta_minutes": eta_minutes,
             "stage": stage,
+            "delivery_partner": _default_delivery_partner(order),
+            "receiving_partner": _default_receiving_partner(request.user),
+            "destination_name": f"{order.restaurant.location}, Ahmedabad" if order else "Ahmedabad",
             "updated_at": int(time.time()),
             "persisted": bool(order),
         }

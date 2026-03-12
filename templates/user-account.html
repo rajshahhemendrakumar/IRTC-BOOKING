@@ -53,6 +53,13 @@
         .tracking-stats .card {
             border: 1px solid #e9ecef;
         }
+
+        .tracking-partners {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 0.75rem;
+        }
     </style>
 </head>
 
@@ -857,6 +864,19 @@
                         </div>
                     </div>
 
+                    <div class="tracking-partners mb-3">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label class="form-label small mb-1 text-muted">Delivery Partner</label>
+                                <select id="trackingDeliveryPartner" class="form-select form-select-sm"></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small mb-1 text-muted">Receiving Partner</label>
+                                <select id="trackingReceivingPartner" class="form-select form-select-sm"></select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="tracking-map mb-3">
                         <div id="trackingMap"></div>
                         <div id="mapFallback" class="map-fallback">
@@ -891,6 +911,14 @@
                                 <div class="card-body py-2">
                                     <div class="text-muted small">Distance remaining</div>
                                     <div class="fw-semibold" id="distanceLeft">-- km</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body py-2">
+                                    <div class="text-muted small">Destination</div>
+                                    <div class="fw-semibold" id="trackingDestinationText">--</div>
                                 </div>
                             </div>
                         </div>
@@ -977,7 +1005,7 @@
     </script>
 
     <!-- Custom JS -->
-    <script src="{% static 'js/user-account.js' %}"></script>
+    <script src="{% static 'js/user-account.js' %}?v=20260309-2"></script>
 </body>
 
 </html>

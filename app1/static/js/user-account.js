@@ -262,6 +262,8 @@ let trackingMarkers = {
     destination: null
 };
 let trackingRouteLine = null;
+const deliveryPartnerOptions = ['Ravi Sharma', 'Anita Patel', 'Kabir Singh', 'Nisha Verma'];
+const receivingPartnerOptions = ['Self', 'Family Member', 'Office Reception', 'Security Guard'];
 
 // Available cuisines for selection
 const availableCuisines = [
@@ -891,8 +893,55 @@ function handleQueryParams() {
 
     if (track) {
         activateSection('orders');
-        setTimeout(() => trackOrder(track), 250);
+        setTimeout(() => trackOrder(track, { fromDeepLink: true }), 250);
     }
+}
+
+function resolveOrderForTracking(orderId) {
+    if (!Array.isArray(userData.orders) || userData.orders.length === 0) return null;
+
+    if (!orderId || orderId === 'latest') {
+        return userData.orders[0];
+    }
+
+    const directMatch = userData.orders.find((order) => order.id === orderId);
+    if (directMatch) return directMatch;
+
+    const normalized = String(orderId).toUpperCase();
+    const tail = normalized.split('-').pop();
+    if (tail && /^\d+$/.test(tail)) {
+        const numericTail = Number(tail);
+        const byOrderPk = userData.orders.find((order) => Number(order.order_pk) === numericTail);
+        if (byOrderPk) return byOrderPk;
+    }
+
+    return userData.orders[0];
+}
+
+function updateTrackingPartnerSelectors(order) {
+    const deliverySelect = document.getElementById('trackingDeliveryPartner');
+    const receivingSelect = document.getElementById('trackingReceivingPartner');
+    if (!deliverySelect || !receivingSelect) return;
+
+    const deliveryValue = order?.deliveryPartner || trackingState?.deliveryPartner || deliveryPartnerOptions[0];
+    const receivingValue = order?.receivingPartner || trackingState?.receivingPartner || receivingPartnerOptions[0];
+
+    const deliveryList = deliveryPartnerOptions.includes(deliveryValue)
+        ? deliveryPartnerOptions
+        : [deliveryValue, ...deliveryPartnerOptions];
+    const receivingList = receivingPartnerOptions.includes(receivingValue)
+        ? receivingPartnerOptions
+        : [receivingValue, ...receivingPartnerOptions];
+
+    deliverySelect.innerHTML = deliveryList
+        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+        .join('');
+    receivingSelect.innerHTML = receivingList
+        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+        .join('');
+
+    deliverySelect.value = deliveryValue;
+    receivingSelect.value = receivingValue;
 }
 
 // Filter Bookings
@@ -1036,6 +1085,16 @@ function kmBetween(a, b) {
     return earthRadiusKm * c;
 }
 
+function escapeHtml(value) {
+    const text = String(value ?? '');
+    return text
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+}
+
 function showMapFallback(show) {
     const fallback = document.getElementById('mapFallback');
     if (!fallback) return;
@@ -1097,6 +1156,15 @@ function fetchLiveLocation() {
             if (typeof data.eta_minutes === 'number') {
                 trackingState.serverEtaMin = data.eta_minutes;
             }
+            if (data.delivery_partner) {
+                trackingState.deliveryPartner = data.delivery_partner;
+            }
+            if (data.receiving_partner) {
+                trackingState.receivingPartner = data.receiving_partner;
+            }
+            if (data.destination_name) {
+                trackingState.destinationLabel = data.destination_name;
+            }
             updateTrackingView();
         })
         .catch(() => { });
@@ -1136,11 +1204,19 @@ function getCsrfToken() {
     return cookieValue || '';
 }
 
-function trackOrder(orderId) {
-    const order = userData.orders.find(o => o.id === orderId);
+function trackOrder(orderId, options = {}) {
+    const order = resolveOrderForTracking(orderId);
     if (!order) {
-        showNotification(`Order ${orderId} not found`, 'error');
+        if (options.fromDeepLink) {
+            showNotification('No orders available to track yet.', 'info');
+        } else {
+            showNotification(`Order ${orderId} not found`, 'error');
+        }
         return;
+    }
+
+    if (order.id !== orderId && !options.fromDeepLink) {
+        showNotification(`Order ${orderId} not found. Showing latest order ${order.id}.`, 'info');
     }
 
     const modalEl = document.getElementById('trackOrderModal');
@@ -1165,10 +1241,14 @@ function trackOrder(orderId) {
         serverStage: null,
         serverDistanceKm: null,
         serverEtaMin: null,
+        deliveryPartner: order.deliveryPartner || deliveryPartnerOptions[0],
+        receivingPartner: order.receivingPartner || receivingPartnerOptions[0],
+        destinationLabel: order.destinationLabel || order.deliveryAddress || 'Destination',
     };
 
     document.getElementById('trackingOrderId').textContent = order.id;
     document.getElementById('trackingRestaurant').textContent = order.restaurantName;
+    updateTrackingPartnerSelectors(order);
 
     showMapFallback(!window.L);
     initializeLiveDestination();
@@ -1231,6 +1311,7 @@ function updateTrackingView() {
     const deliveryEta = document.getElementById('deliveryEta');
     const distanceLeft = document.getElementById('distanceLeft');
     const trackingStage = document.getElementById('trackingStage');
+    const destinationText = document.getElementById('trackingDestinationText');
 
     if (window.L) {
         ensureTrackingMap(riderPosition);
@@ -1243,15 +1324,17 @@ function updateTrackingView() {
         }
         if (!trackingMarkers.destination) {
             trackingMarkers.destination = L.marker([end.lat, end.lng]).addTo(trackingMap);
-            trackingMarkers.destination.bindPopup('Destination');
+            trackingMarkers.destination.bindPopup(`Destination (${escapeHtml(trackingState.receivingPartner || 'Receiver')})`);
         } else {
             trackingMarkers.destination.setLatLng([end.lat, end.lng]);
+            trackingMarkers.destination.bindPopup(`Destination (${escapeHtml(trackingState.receivingPartner || 'Receiver')})`);
         }
         if (!trackingMarkers.rider) {
             trackingMarkers.rider = L.marker([riderPosition.lat, riderPosition.lng]).addTo(trackingMap);
-            trackingMarkers.rider.bindPopup('Delivery Rider');
+            trackingMarkers.rider.bindPopup(`Delivery Partner: ${escapeHtml(trackingState.deliveryPartner || 'Rider')}`);
         } else {
             trackingMarkers.rider.setLatLng([riderPosition.lat, riderPosition.lng]);
+            trackingMarkers.rider.bindPopup(`Delivery Partner: ${escapeHtml(trackingState.deliveryPartner || 'Rider')}`);
         }
 
         updateMapRoute(riderPosition, end);
@@ -1268,6 +1351,10 @@ function updateTrackingView() {
 
     if (distanceLeft) {
         distanceLeft.textContent = `${remainingKm.toFixed(1)} km`;
+    }
+
+    if (destinationText) {
+        destinationText.textContent = `${trackingState.destinationLabel || 'Destination'} (${trackingState.receivingPartner || 'Receiver'})`;
     }
 
     let stageText = trackingState.serverStage || 'Order Confirmed';
@@ -1296,6 +1383,16 @@ function closeTrackingModal() {
         navigator.geolocation.clearWatch(trackingGeoWatchId);
         trackingGeoWatchId = null;
     }
+    Object.keys(trackingMarkers).forEach((key) => {
+        if (trackingMarkers[key] && trackingMap) {
+            trackingMap.removeLayer(trackingMarkers[key]);
+        }
+        trackingMarkers[key] = null;
+    });
+    if (trackingRouteLine && trackingMap) {
+        trackingMap.removeLayer(trackingRouteLine);
+    }
+    trackingRouteLine = null;
     trackingState = null;
 }
 
@@ -1331,6 +1428,20 @@ function initializeLiveDestination() {
         { enableHighAccuracy: false, maximumAge: 20000, timeout: 10000 }
     );
 }
+
+document.addEventListener('change', function (event) {
+    if (!trackingState) return;
+
+    if (event.target?.id === 'trackingDeliveryPartner') {
+        trackingState.deliveryPartner = event.target.value;
+        updateTrackingView();
+    }
+
+    if (event.target?.id === 'trackingReceivingPartner') {
+        trackingState.receivingPartner = event.target.value;
+        updateTrackingView();
+    }
+});
 
 // Reorder
 function reorder(orderId) {

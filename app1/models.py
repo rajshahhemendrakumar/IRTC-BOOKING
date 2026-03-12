@@ -133,6 +133,7 @@ class Order(models.Model):
         subtotal = self.subtotal_amount()
         return (subtotal * self.discount_rate()).quantize(Decimal("0.01"))
 
+
     def total_after_discount(self) -> Decimal:
         subtotal = self.subtotal_amount()
         return (subtotal - self.discount_amount()).quantize(Decimal("0.01"))
@@ -144,7 +145,7 @@ class Order(models.Model):
         total = subtotal - auto_discount - promo_discount
         return max(total, Decimal("0.00")).quantize(Decimal("0.01"))
     
-    
+       
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
@@ -153,4 +154,4 @@ class OrderItem(models.Model):
 
     def __str__(self):
         return f"{self.menu_item.name} x {self.quantity}"
-
+    
